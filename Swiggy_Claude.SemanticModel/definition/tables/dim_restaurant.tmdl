@@ -1,0 +1,32 @@
+table dim_restaurant
+	lineageTag: c6e20afe-a17d-4f98-816d-6c8a88a0fa3d
+
+	column restaurant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d8b4d7ec-7a1f-41f4-b13b-167a10a2e38b
+		summarizeBy: sum
+		sourceColumn: restaurant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_name
+		dataType: string
+		lineageTag: 396d5460-dc47-4c9c-80a1-838eeb30b246
+		summarizeBy: none
+		sourceColumn: restaurant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_restaurant = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects and Exercises\PowerBI\Swiggy\dim_restaurant.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"restaurant_id", Int64.Type}, {"restaurant_name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

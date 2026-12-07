@@ -1,0 +1,25 @@
+relationship d6cc1406-76c4-4664-b3a4-efcc0c775d05
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.order_date
+	toColumn: LocalDateTable_9e42c2b7-06ac-4bfb-98de-375448500f74.Date
+
+relationship fact_orders_date_id_dim_date_date_id
+	fromColumn: fact_orders.date_id
+	toColumn: dim_date.date_id
+
+relationship fact_orders_location_id_dim_location_location_id
+	fromColumn: fact_orders.location_id
+	toColumn: dim_location.location_id
+
+relationship fact_orders_restaurant_id_dim_restaurant_restaurant_id
+	fromColumn: fact_orders.restaurant_id
+	toColumn: dim_restaurant.restaurant_id
+
+relationship fact_orders_food_id_dim_dish_dish_id
+	fromColumn: fact_orders.food_id
+	toColumn: dim_dish.dish_id
+
+relationship dim_date_order_date_Date_Date
+	fromColumn: dim_date.order_date
+	toColumn: Date.Date
+
