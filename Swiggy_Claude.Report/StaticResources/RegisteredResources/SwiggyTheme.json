@@ -1,0 +1,42 @@
+{
+  "name": "SwiggyTheme.json",
+  "dataColors": [
+    "#FC8019",
+    "#3D4152",
+    "#1BA672",
+    "#FFB37A",
+    "#8A8FA3",
+    "#E23744",
+    "#2B9EB3",
+    "#F7C948",
+    "#B35C1E",
+    "#5B6178"
+  ],
+  "foreground": "#3D4152",
+  "foregroundNeutralSecondary": "#686B78",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F5F7",
+  "tableAccent": "#FC8019",
+  "good": "#1BA672",
+  "neutral": "#F7C948",
+  "bad": "#E23744",
+  "maximum": "#FC8019",
+  "center": "#FFD3B0",
+  "minimum": "#FFF4EB",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#3D4152"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#3D4152"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#686B78"
+    }
+  }
+}

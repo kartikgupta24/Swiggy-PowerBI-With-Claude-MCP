@@ -1,0 +1,89 @@
+table fact_orders
+	lineageTag: ff70a5f6-e587-4154-80ed-7448e3d3e684
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6764cf2c-a07b-4451-a88e-c8b612cf247d
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 85de24ad-8249-4571-94b5-e5b5b772eb95
+		summarizeBy: sum
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e12d6aa-6aa9-4ee7-835e-2763de5d5aea
+		summarizeBy: sum
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ded17802-04d3-4c16-b583-7787993eb72c
+		summarizeBy: sum
+		sourceColumn: restaurant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column food_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0641deec-f624-439b-8771-96e12ec325fa
+		summarizeBy: sum
+		sourceColumn: food_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: eb864fab-9c4a-440b-956f-e85d153cfd76
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rating
+		dataType: double
+		lineageTag: 9d9c2d40-d030-4151-ac7f-318eafd78c0c
+		summarizeBy: sum
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rating_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 92ae3eda-c6c1-4ec4-a277-3bc1c2f9b88f
+		summarizeBy: sum
+		sourceColumn: rating_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects and Exercises\PowerBI\Swiggy\fact_orders.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", Int64.Type}, {"date_id", Int64.Type}, {"location_id", Int64.Type}, {"restaurant_id", Int64.Type}, {"food_id", Int64.Type}, {"price", type number}, {"rating", type number}, {"rating_count", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

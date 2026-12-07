@@ -1,0 +1,111 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 186
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "f93a1a99-b7e2-448d-8391-81e3764de57b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 174
+          },
+          "nodeIndex": "dim_dish",
+          "nodeLineageTag": "39e9b216-ad22-4db1-bff6-f27cd1f31c81",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 162
+          },
+          "nodeIndex": "dim_location",
+          "nodeLineageTag": "3fb57896-8054-4c89-9375-7c9aecedc0cc",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 186
+          },
+          "nodeIndex": "dim_restaurant",
+          "nodeLineageTag": "c6e20afe-a17d-4f98-816d-6c8a88a0fa3d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500,
+            "y": 448
+          },
+          "nodeIndex": "fact_orders",
+          "nodeLineageTag": "ff70a5f6-e587-4154-80ed-7448e3d3e684",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 219
+          },
+          "nodeIndex": "Date",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 233
+          },
+          "nodeIndex": "Key Measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

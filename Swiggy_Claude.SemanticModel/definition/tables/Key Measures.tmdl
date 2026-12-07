@@ -1,0 +1,288 @@
+/// Home table for all KPI measures.
+table 'Key Measures'
+	lineageTag: ac4ac76f-352a-4a4c-8eac-2b4f7ed1afd6
+
+	/// Number of orders.
+	measure 'Total Orders' = COUNTROWS ( fact_orders )
+		formatString: #,##0
+		displayFolder: 1. Sales
+		lineageTag: c464dd80-ef4a-4ebe-9adb-2d82a0abb44f
+
+	/// Sum of order price.
+	measure 'Total Revenue' = SUM ( fact_orders[price] )
+		formatString: ₹#,##0
+		displayFolder: 1. Sales
+		lineageTag: ffd57b16-ac3a-4b5b-ac5e-d2670f2c437d
+
+	/// Revenue per order.
+	measure 'Average Order Value' = DIVIDE ( [Total Revenue], [Total Orders] )
+		formatString: ₹#,##0.00
+		displayFolder: 1. Sales
+		lineageTag: c88b4c50-79eb-4075-9dd4-075ca01c7297
+
+	/// Median order price; less affected by very high prices than the average.
+	measure 'Median Order Value' = MEDIAN ( fact_orders[price] )
+		formatString: ₹#,##0.00
+		displayFolder: 1. Sales
+		lineageTag: 2d4d1e9c-66e7-49ba-948d-2488383fa616
+
+	measure 'Highest Order Value' = MAX ( fact_orders[price] )
+		formatString: ₹#,##0
+		displayFolder: 1. Sales
+		lineageTag: 7ffe6e88-682f-4ebe-b7c8-bb9be9766a13
+
+	measure 'Lowest Order Value' = MIN ( fact_orders[price] )
+		formatString: ₹#,##0.00
+		displayFolder: 1. Sales
+		lineageTag: eae49250-d0ba-4eb1-acde-80b9c71ae6a1
+
+	/// Orders priced at ₹500 or more.
+	measure 'Premium Orders (₹500+)' = CALCULATE ( [Total Orders], fact_orders[price] >= 500 )
+		formatString: #,##0
+		displayFolder: 1. Sales
+		lineageTag: be68891f-971e-4bd1-a0f4-013ad684e402
+
+	measure 'Premium Orders %' = DIVIDE ( [Premium Orders (₹500+)], [Total Orders] )
+		formatString: 0.0%
+		displayFolder: 1. Sales
+		lineageTag: b87e6e96-f9a0-474d-ad7a-623f93d3264e
+
+	/// Share of revenue from orders priced at ₹500 or more.
+	measure 'Premium Revenue Share %' = DIVIDE ( CALCULATE ( [Total Revenue], fact_orders[price] >= 500 ), [Total Revenue] )
+		formatString: 0.0%
+		displayFolder: 1. Sales
+		lineageTag: 71925d60-addd-457d-a1d1-0b20c3e3322e
+
+	/// Simple average of the rating column.
+	measure 'Average Rating' = AVERAGE ( fact_orders[rating] )
+		formatString: 0.00
+		displayFolder: 2. Ratings
+		lineageTag: e95291a1-f5e2-4784-b4c4-fae5677d410c
+
+	/// Rating weighted by rating_count, so heavily reviewed items count more.
+	measure 'Weighted Average Rating' = DIVIDE ( SUMX ( fact_orders, fact_orders[rating] * fact_orders[rating_count] ), SUM ( fact_orders[rating_count] ) )
+		formatString: 0.00
+		displayFolder: 2. Ratings
+		lineageTag: 71e5e8d4-b544-4d69-9ecd-0f35fa6ea415
+
+	/// Sum of rating_count.
+	measure 'Total Rating Count' = SUM ( fact_orders[rating_count] )
+		formatString: #,##0
+		displayFolder: 2. Ratings
+		lineageTag: b03a2703-5b62-4830-be0a-040b7ca7cf5b
+
+	measure 'Avg Ratings per Order' = DIVIDE ( [Total Rating Count], [Total Orders] )
+		formatString: #,##0.0
+		displayFolder: 2. Ratings
+		lineageTag: cad3046f-fcfd-4966-aa7b-06021625f668
+
+	/// Share of orders whose rating_count is above zero.
+	measure 'Orders with Reviews %' = DIVIDE ( CALCULATE ( [Total Orders], fact_orders[rating_count] > 0 ), [Total Orders] )
+		formatString: 0.0%
+		displayFolder: 2. Ratings
+		lineageTag: 1d9cede1-8618-4dda-84b7-3afb2f7a1897
+
+	measure 'High Rated Orders (4.5+)' = CALCULATE ( [Total Orders], fact_orders[rating] >= 4.5 )
+		formatString: #,##0
+		displayFolder: 2. Ratings
+		lineageTag: 51d30131-6c5c-4896-a0f8-3071b8840891
+
+	measure 'High Rated Orders %' = DIVIDE ( [High Rated Orders (4.5+)], [Total Orders] )
+		formatString: 0.0%
+		displayFolder: 2. Ratings
+		lineageTag: 706b0d11-27da-48dc-89f9-7395bcde9096
+
+	measure 'Low Rated Orders (<3)' = CALCULATE ( [Total Orders], fact_orders[rating] < 3 )
+		formatString: #,##0
+		displayFolder: 2. Ratings
+		lineageTag: 4600959d-f98a-46ae-97a0-835a5111d2f2
+
+	measure 'Low Rated Orders %' = DIVIDE ( [Low Rated Orders (<3)], [Total Orders] )
+		formatString: 0.0%
+		displayFolder: 2. Ratings
+		lineageTag: 728a2dbe-98d3-4e0b-91e3-7f1cd9ccdbf2
+
+	/// Restaurants with at least one order.
+	measure 'Active Restaurants' = DISTINCTCOUNT ( fact_orders[restaurant_id] )
+		formatString: #,##0
+		displayFolder: 3. Coverage
+		lineageTag: fc6a881f-50cd-4c28-b1d6-7d73de35f54d
+
+	measure 'Active States' = COUNTROWS ( SUMMARIZE ( fact_orders, dim_location[state] ) )
+		formatString: #,##0
+		displayFolder: 3. Coverage
+		lineageTag: e1785abc-3291-48bf-af4a-9ebcb40df5b5
+
+	measure 'Active Cities' = COUNTROWS ( SUMMARIZE ( fact_orders, dim_location[state], dim_location[city] ) )
+		formatString: #,##0
+		displayFolder: 3. Coverage
+		lineageTag: 768c27f7-1ac9-4e01-b9d8-7d3dce7926d4
+
+	measure 'Active Locations' = DISTINCTCOUNT ( fact_orders[location_id] )
+		formatString: #,##0
+		displayFolder: 3. Coverage
+		lineageTag: 5b9eba38-8fd2-4045-99ee-0de712d41650
+
+	/// Distinct dishes ordered.
+	measure 'Dishes Sold' = DISTINCTCOUNT ( fact_orders[food_id] )
+		formatString: #,##0
+		displayFolder: 3. Coverage
+		lineageTag: 33df5812-731f-403d-9733-544d81a73092
+
+	measure 'Categories Sold' = COUNTROWS ( SUMMARIZE ( fact_orders, dim_dish[category] ) )
+		formatString: #,##0
+		displayFolder: 3. Coverage
+		lineageTag: f1b854a3-8713-4990-b607-cd19796bfe70
+
+	measure 'Orders per Restaurant' = DIVIDE ( [Total Orders], [Active Restaurants] )
+		formatString: #,##0.0
+		displayFolder: 3. Coverage
+		lineageTag: 54643470-4446-4e7c-bef1-4c49235f3149
+
+	measure 'Revenue per Restaurant' = DIVIDE ( [Total Revenue], [Active Restaurants] )
+		formatString: ₹#,##0
+		displayFolder: 3. Coverage
+		lineageTag: bc5bee28-d874-4bab-9733-accaa00d0660
+
+	measure 'Revenue per City' = DIVIDE ( [Total Revenue], [Active Cities] )
+		formatString: ₹#,##0
+		displayFolder: 3. Coverage
+		lineageTag: dc2d3d51-ad6a-4164-87c5-c37831b1f95c
+
+	/// Days with at least one order.
+	measure 'Active Days' = DISTINCTCOUNT ( fact_orders[date_id] )
+		formatString: #,##0
+		displayFolder: 4. Time
+		lineageTag: a8d80b9f-1db2-49e4-a779-69f691fca5c5
+
+	measure 'Avg Daily Orders' = DIVIDE ( [Total Orders], [Active Days] )
+		formatString: #,##0
+		displayFolder: 4. Time
+		lineageTag: 630f96e6-0a6e-412e-be4f-fd2004a3f732
+
+	measure 'Avg Daily Revenue' = DIVIDE ( [Total Revenue], [Active Days] )
+		formatString: ₹#,##0
+		displayFolder: 4. Time
+		lineageTag: 9e1453ec-6f7b-43b8-86f0-23a981e386a9
+
+	measure 'Revenue MTD' = CALCULATE ( [Total Revenue], DATESMTD ( 'Date'[Date] ), REMOVEFILTERS ( 'Date' ) )
+		formatString: ₹#,##0
+		displayFolder: 4. Time
+		lineageTag: b3dd8f69-0dd8-4619-8093-fe1e99bcff6e
+
+	measure 'Revenue QTD' = CALCULATE ( [Total Revenue], DATESQTD ( 'Date'[Date] ), REMOVEFILTERS ( 'Date' ) )
+		formatString: ₹#,##0
+		displayFolder: 4. Time
+		lineageTag: 678bb4b3-d3de-4a5e-a5dd-cbcc09397851
+
+	measure 'Revenue YTD' = CALCULATE ( [Total Revenue], DATESYTD ( 'Date'[Date] ), REMOVEFILTERS ( 'Date' ) )
+		formatString: ₹#,##0
+		displayFolder: 4. Time
+		lineageTag: 188c19e7-2fd6-4f66-8ac4-18c09655339d
+
+	measure 'Orders MTD' = CALCULATE ( [Total Orders], DATESMTD ( 'Date'[Date] ), REMOVEFILTERS ( 'Date' ) )
+		formatString: #,##0
+		displayFolder: 4. Time
+		lineageTag: 30a23ee8-8e83-49f1-9323-e80ce63e9f49
+
+	measure 'Orders YTD' = CALCULATE ( [Total Orders], DATESYTD ( 'Date'[Date] ), REMOVEFILTERS ( 'Date' ) )
+		formatString: #,##0
+		displayFolder: 4. Time
+		lineageTag: 99cf0a28-41e4-4e71-b9d0-4800e3e7e1d3
+
+	measure 'Revenue Previous Month' = CALCULATE ( [Total Revenue], PREVIOUSMONTH ( 'Date'[Date] ), REMOVEFILTERS ( 'Date' ) )
+		formatString: ₹#,##0
+		displayFolder: 4. Time
+		lineageTag: 7ffa93a9-8de4-49fd-b3a4-7d98f713fc40
+
+	/// Month-over-month revenue growth.
+	measure 'Revenue MoM %' =
+			VAR _Prev = [Revenue Previous Month]
+			RETURN IF ( NOT ISBLANK ( _Prev ), DIVIDE ( [Total Revenue] - _Prev, _Prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4. Time
+		lineageTag: a790260d-760b-4b76-9d78-b04a9bd13c02
+
+	measure 'Orders Previous Month' = CALCULATE ( [Total Orders], PREVIOUSMONTH ( 'Date'[Date] ), REMOVEFILTERS ( 'Date' ) )
+		formatString: #,##0
+		displayFolder: 4. Time
+		lineageTag: 5128fe93-96d5-4d11-bfe5-de5ce3c1ba51
+
+	/// Month-over-month order growth.
+	measure 'Orders MoM %' =
+			VAR _Prev = [Orders Previous Month]
+			RETURN IF ( NOT ISBLANK ( _Prev ), DIVIDE ( [Total Orders] - _Prev, _Prev ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4. Time
+		lineageTag: 031438f9-6b29-4c09-b04e-22e41bf4ea32
+
+	measure 'Weekend Orders %' = DIVIDE ( CALCULATE ( [Total Orders], 'Date'[Is Weekend] = TRUE () ), [Total Orders] )
+		formatString: 0.0%
+		displayFolder: 4. Time
+		lineageTag: 1634644d-b8f8-4c63-964a-7a3dd69e97b8
+
+	measure 'Weekend Revenue %' = DIVIDE ( CALCULATE ( [Total Revenue], 'Date'[Is Weekend] = TRUE () ), [Total Revenue] )
+		formatString: 0.0%
+		displayFolder: 4. Time
+		lineageTag: 0ab5d06b-e2ed-40f6-a905-24c8ad2087eb
+
+	/// Share of revenue within the current visual's selection.
+	measure 'Revenue % of Total' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 5. Share & Ranking
+		lineageTag: 6d1971e3-0db4-4a36-bb9f-84a5a8eed12a
+
+	measure 'Orders % of Total' = DIVIDE ( [Total Orders], CALCULATE ( [Total Orders], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 5. Share & Ranking
+		lineageTag: ab68cc34-fcb3-4094-b6fa-4455d362b1f1
+
+	/// Use with dim_restaurant[restaurant_name].
+	measure 'Restaurant Rank by Revenue' = IF ( ISINSCOPE ( dim_restaurant[restaurant_name] ), RANKX ( ALLSELECTED ( dim_restaurant[restaurant_name] ), [Total Revenue], , DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 5. Share & Ranking
+		lineageTag: 3606e130-0bce-40e5-a1a6-b797f8e74546
+
+	/// Use with dim_location[city].
+	measure 'City Rank by Revenue' = IF ( ISINSCOPE ( dim_location[city] ), RANKX ( ALLSELECTED ( dim_location[city] ), [Total Revenue], , DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 5. Share & Ranking
+		lineageTag: 238a52a1-3249-406a-a85f-43fc09b9953a
+
+	/// Use with dim_dish[dish_name].
+	measure 'Dish Rank by Orders' = IF ( ISINSCOPE ( dim_dish[dish_name] ), RANKX ( ALLSELECTED ( dim_dish[dish_name] ), [Total Orders], , DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 5. Share & Ranking
+		lineageTag: d94a3c34-a13c-4b23-96e8-97d691be8605
+
+	/// Name of the highest-revenue restaurant in the current filter.
+	measure 'Top Restaurant by Revenue' = MAXX ( TOPN ( 1, VALUES ( dim_restaurant[restaurant_name] ), [Total Revenue], DESC ), dim_restaurant[restaurant_name] )
+		displayFolder: 5. Share & Ranking
+		lineageTag: 2e1a757f-8389-4bc4-887b-7f0749d90c14
+
+	measure 'Top City by Revenue' = MAXX ( TOPN ( 1, VALUES ( dim_location[city] ), [Total Revenue], DESC ), dim_location[city] )
+		displayFolder: 5. Share & Ranking
+		lineageTag: b9393a62-c05a-4ee0-bf32-4d8ea8116457
+
+	measure 'Top State by Orders' = MAXX ( TOPN ( 1, VALUES ( dim_location[state] ), [Total Orders], DESC ), dim_location[state] )
+		displayFolder: 5. Share & Ranking
+		lineageTag: a4909883-7e87-4436-8cae-334a609352d6
+
+	measure 'Top Dish by Orders' = MAXX ( TOPN ( 1, VALUES ( dim_dish[dish_name] ), [Total Orders], DESC ), dim_dish[dish_name] )
+		displayFolder: 5. Share & Ranking
+		lineageTag: 66c356d8-226c-405e-a545-6d560467e024
+
+	measure 'Top Category by Orders' = MAXX ( TOPN ( 1, VALUES ( dim_dish[category] ), [Total Orders], DESC ), dim_dish[category] )
+		displayFolder: 5. Share & Ranking
+		lineageTag: d2d11ccc-90a9-43d0-8039-a171bb0d57fd
+
+	column _
+		isHidden
+		lineageTag: d45b5053-bfa6-4105-a641-ce4032c2d59b
+		isNameInferred
+		sourceColumn: [_]
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = ROW ( "_", BLANK () )
+

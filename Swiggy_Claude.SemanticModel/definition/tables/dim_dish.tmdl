@@ -1,0 +1,40 @@
+table dim_dish
+	lineageTag: 39e9b216-ad22-4db1-bff6-f27cd1f31c81
+
+	column dish_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ec20c7d7-f9d7-45ff-aa44-d6730a67ad8e
+		summarizeBy: sum
+		sourceColumn: dish_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 8423aa06-36fd-47b8-bb1a-bd0bcf7c0e2f
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column dish_name
+		dataType: string
+		lineageTag: c47226d0-36ec-4a19-9d7e-e31b15e11738
+		summarizeBy: none
+		sourceColumn: dish_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_dish = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects and Exercises\PowerBI\Swiggy\dim_dish.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"dish_id", Int64.Type}, {"category", type text}, {"dish_name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,42 @@
+table dim_date
+	lineageTag: f93a1a99-b7e2-448d-8391-81e3764de57b
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fabc4846-53d1-4c84-a785-4eb2a767c280
+		summarizeBy: sum
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 53b43c41-0283-429f-84a4-c71fbc03f990
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: d6cc1406-76c4-4664-b3a4-efcc0c775d05
+			defaultHierarchy: LocalDateTable_9e42c2b7-06ac-4bfb-98de-375448500f74.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Projects and Exercises\PowerBI\Swiggy\dim_date.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date_id", Int64.Type}, {"order_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
